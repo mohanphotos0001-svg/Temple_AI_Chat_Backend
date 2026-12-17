@@ -1,3 +1,4 @@
+
 const openai = require("../config/openai");
 const fs = require("fs/promises");
 const path = require("path");
@@ -26,6 +27,16 @@ const DEFAULT_MARRIAGE_BOOKING_QUESTION = "kovil marriage booking eppadi";
 
 const DEFAULT_MARRIAGE_BOOKING_ANSWER = `திருமண முன்பதிவை கோவில் திறந்திருக்கும் நேரத்தில், திருமண முன்பதிவு கவுண்டரில் செய்யலாம். வயது, மதம் மற்றும் முதல் திருமணம் என்பதற்கான ஆதாரங்களை கோவில் பெறுகிறது. முன்பதிவை கோவில் அலுவலகம் உறுதிப்படுத்திய பிறகே திருமண மண்டபத்தைப் பயன்படுத்த முடியும்.`;
 
+
+// ==================================================
+// FIXED TEMPLE TIMINGS QUESTION AND ANSWER
+// ==================================================
+
+const DEFAULT_TEMPLE_TIMINGS_QUESTION = "கோவில் திறக்கும் நேரம் என்ன";
+
+const DEFAULT_TEMPLE_TIMINGS_ANSWER = `சாதாரண நாட்களில் கோவில் காலை 5:30 முதல் மதியம் 12:30 வரையும், மாலை 4:00 முதல் இரவு 9:30 வரையும் திறந்திருக்கும்.
+
+செவ்வாய் மற்றும் கிருத்திகை நாட்களில் காலை 5:00 முதல் மதியம் 1:30 வரையும், மாலை 3:00 முதல் இரவு 9:30 வரையும் திறந்திருக்கும்.`;
 
 // ==================================================
 // STRICT TEMPLE CHATBOT SYSTEM PROMPT
@@ -624,6 +635,11 @@ async function getAIAnswer(question) {
     return DEFAULT_MARRIAGE_BOOKING_ANSWER;
   }
 
+  // Fixed temple-timings answer - no OpenAI API call.
+  if (normalizedQuestion === DEFAULT_TEMPLE_TIMINGS_QUESTION) {
+    return DEFAULT_TEMPLE_TIMINGS_ANSWER;
+  }
+
   // ==================================================
   // READ TEMPLE INFORMATION
   // ==================================================
@@ -639,12 +655,8 @@ async function getAIAnswer(question) {
 
   const allowedUrls = extractAllowedUrls(templeInfo);
 
-  // ==================================================
-  // HISTORY ANSWER TOKEN LIMIT
-  // ==================================================
-
+  // Keep the existing short output limit for normal history questions.
   const isHistoryQuestion = isTempleHistoryQuestion(question);
-
   const maxOutputTokens = isHistoryQuestion ? 220 : 1500;
 
   // ==================================================
