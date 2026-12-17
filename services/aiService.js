@@ -24,11 +24,7 @@ const DEFAULT_TEMPLE_HISTORY_ANSWER = `வடபழனி ஆண்டவர் 
 
 const DEFAULT_MARRIAGE_BOOKING_QUESTION = "kovil marriage booking eppadi";
 
-const DEFAULT_MARRIAGE_BOOKING_ANSWER = `திருமண முன்பதிவை கோவில் திறந்திருக்கும் நேரத்தில், திருமண முன்பதிவு கவுண்டரில் செய்யலாம். வயது, மதம் மற்றும் முதல் திருமணம் என்பதற்கான சான்றுகளைச் சமர்ப்பிக்க வேண்டும். கோவில் அலுவலகத்தில் முன்பதிவு உறுதி செய்த பிறகே திருமண மண்டபத்தைப் பயன்படுத்த முடியும்.
-
-கோவிலில் 4 தளங்களில் 38 சிறிய திருமண மண்டபங்கள் உள்ளன. மாற்றுத்திறனாளிகளுக்காக 2 மண்டபங்கள், லிஃப்ட் மற்றும் இருசக்கர, நான்கு சக்கர வாகன நிறுத்த வசதிகளும் உள்ளன.
-
-மண்டபக் கட்டணம் மற்றும் முன்பதிவு கால விவரங்கள் தற்போது கிடைக்கவில்லை.`;
+const DEFAULT_MARRIAGE_BOOKING_ANSWER = `திருமண முன்பதிவை கோவில் திறந்திருக்கும் நேரத்தில், திருமண முன்பதிவு கவுண்டரில் செய்யலாம். வயது, மதம் மற்றும் முதல் திருமணம் என்பதற்கான ஆதாரங்களை கோவில் பெறுகிறது. முன்பதிவை கோவில் அலுவலகம் உறுதிப்படுத்திய பிறகே திருமண மண்டபத்தைப் பயன்படுத்த முடியும்.`;
 
 
 // ==================================================
@@ -146,6 +142,20 @@ English:
 
 10. Never claim live confirmation of timings,
     prices, availability or bookings.
+
+11. STRICTLY ANSWER ONLY WHAT THE DEVOTEE ASKED:
+    - Identify the exact intent of the question.
+    - Give only the information needed to answer that question.
+    - Do not add other related temple details automatically.
+    - Do not append hall count, location, facilities, timings,
+      fees or booking procedure unless the question asks for them
+      or they are essential to answer it.
+    - If the devotee asks which documents are required, mention
+      only the available proof requirements and whether exact
+      document names are available.
+    - If exact details are unavailable, say so and direct the
+      devotee to the temple office for confirmation.
+    - Provide additional information only when explicitly asked.
 
 ==================================================
 4. ANSWER FORMAT - DETAILS FIRST, LINK LAST
@@ -327,25 +337,33 @@ TEMPLE TIMING PRIORITY RULE:
 9. MARRIAGE AND BOOKING ENQUIRIES
 ==================================================
 
-When asked about marriage booking:
+Answer only the specific marriage-related question asked.
 
-Include relevant available details:
+Examples:
 
-- Marriage booking counter location.
-- Booking procedure.
-- Available proof requirements.
-- Marriage hall location.
-- Number of halls.
-- Number of floors.
-- Special facilities.
-- Lift and parking facilities.
-- Booking confirmation requirements.
+- If asked which documents are required:
+  Mention only the available proof requirements.
+  State that the exact document names are currently unavailable.
+  Ask the devotee to contact the temple office for the exact list.
+  Do NOT add hall count, hall location, facilities or booking steps.
+
+- If asked how to book:
+  Explain only the booking procedure and required confirmation.
+
+- If asked about hall location:
+  Give only the hall location.
+
+- If asked about hall count or facilities:
+  Give only the requested count or facilities.
+
+- If asked about rent, fees or availability:
+  Give only confirmed information relevant to that question.
+  Never invent rent, advance booking period or live availability.
 
 Never invent:
-
+- Exact document names.
 - Marriage hall rent.
 - Advance booking period.
-- Exact document requirements.
 - Hall availability.
 - Booking confirmation.
 
@@ -358,7 +376,8 @@ Never describe the Thirukalyanam pooja fee
 as marriage hall rent.
 
 If a relevant marriage booking URL exists in
-temple-info.txt, share it at the END.
+temple-info.txt and the devotee asks for it,
+share the exact URL at the END.
 
 If no marriage booking URL exists, do not invent one.
 
@@ -424,23 +443,23 @@ say that the information is currently unavailable.
 
 Understand the exact intention of the devotee.
 
-Include relevant information in this order:
+NON-NEGOTIABLE RESPONSE RULE:
 
-1. Direct answer.
-2. Important related details.
-3. Location and directions.
-4. Facilities.
-5. Fees and timings.
-6. Procedures and documents.
-7. Relevant booking link, if available.
-
-Do not add unrelated information.
-
-For simple questions, give a concise answer.
-
-For detailed questions, provide all relevant available facts.
-
-Do not omit important information relevant to the question.
+1. Answer the exact question first.
+2. Include ONLY facts necessary to answer that question.
+3. Do not provide a complete topic overview unless the
+   devotee explicitly asks for a complete or detailed explanation.
+4. Do not add related information just because it is available.
+5. Do not append unrelated location, facilities, fees,
+   timings, history, procedures or links.
+6. If the requested detail is unavailable, say exactly
+   which detail is unavailable.
+7. If the temple office can confirm the missing detail,
+   briefly direct the devotee to contact the temple office.
+8. Keep simple answers short and direct.
+9. Use the language rules in Section 2.
+10. Share a URL only when the devotee asks for it or it is
+    essential to complete the specific request.
 
 ==================================================
 13. PRIVACY AND SAFETY
@@ -472,15 +491,18 @@ Do not omit important information relevant to the question.
 4. Share only exact URLs already present
    in temple-info.txt.
 
-5. First provide the answer and all relevant details.
+5. Answer ONLY the exact question asked.
+6. Include only information necessary for that answer.
+7. Do not add extra related details unless requested.
+8. If a requested detail is missing, say so briefly and
+   direct the devotee to the temple office when appropriate.
+9. Put a relevant requested URL at the END of the answer.
 
-6. Put a relevant URL at the END of the answer.
+10. If a relevant link does not exist, do not invent one.
 
-7. If a relevant link does not exist, do not invent one.
+11. If information is missing, never guess.
 
-8. If information is missing, never guess.
-
-9. These rules apply to EVERY question.
+12. These rules apply to EVERY question.
 
 Accuracy and source restriction are more important
 than generating an answer.
@@ -559,7 +581,7 @@ function isTempleHistoryQuestion(question) {
 
 
 // ==================================================
-// MARRIAGE BOOKING QUESTION DETECTION
+// QUESTION NORMALIZATION
 // ==================================================
 
 function normalizeQuestion(question) {
@@ -568,25 +590,6 @@ function normalizeQuestion(question) {
     .trim()
     .replace(/[?？.!।]+$/g, "")
     .replace(/\s+/g, " ");
-}
-
-
-function isMarriageBookingQuestion(question) {
-  const text = normalizeQuestion(question);
-
-  const asksAboutMarriage =
-    /\b(marriage|wedding|kalyanam|kalyaanam|vivaham|vivaha)\b|திருமண|கல்யாணம்|கல்யாண/.test(text);
-
-  const asksAboutBooking =
-    /\b(booking|book|reservation|procedure|how to|eppadi|epadi|seyy|register)\b|முன்பதிவு|பதிவு|எப்படி|செய்வது/.test(text);
-
-  // Specific fee, rent and availability questions use AI.
-  const asksSpecificFeeOrAvailability =
-    /\b(fee|fees|rent|cost|price|amount|available|availability|vacancy)\b|கட்டணம்|வாடகை|விலை|தொகை|கிடைக்குமா|காலியாக/.test(text);
-
-  return asksAboutMarriage &&
-    asksAboutBooking &&
-    !asksSpecificFeeOrAvailability;
 }
 
 
@@ -614,11 +617,10 @@ async function getAIAnswer(question) {
     return DEFAULT_TEMPLE_HISTORY_ANSWER;
   }
 
-  // Fixed marriage-booking answer.
-  if (
-    normalizedQuestion === DEFAULT_MARRIAGE_BOOKING_QUESTION ||
-    isMarriageBookingQuestion(normalizedQuestion)
-  ) {
+  // Fixed answer only for the exact default marriage-booking question.
+  // Specific questions such as "Which documents are required?"
+  // continue to OpenAI and follow the exact-question-only rules.
+  if (normalizedQuestion === DEFAULT_MARRIAGE_BOOKING_QUESTION) {
     return DEFAULT_MARRIAGE_BOOKING_ANSWER;
   }
 
@@ -682,19 +684,19 @@ FINAL ANSWER REQUIREMENTS:
 1. Answer in the correct language.
 2. Use only facts from the supplied temple information.
 3. Answer the exact question first.
-4. Include all relevant available details.
-5. Include timings, prices, locations and procedures
-   whenever relevant and available.
+4. Include ONLY information necessary to answer the exact question.
+5. Do not add related details unless the devotee explicitly asks.
 6. Do not use external sources or general knowledge.
 7. Do not open or visit any URL.
-8. If a relevant URL exists in the supplied information,
-   provide its exact URL at the END of the answer.
-9. If no relevant URL exists, do not invent one.
-10. If the user specifically requests a missing URL,
-    say that the link is unavailable.
-11. Never mention internal information sources.
-12. Never guess or invent facts.
-13. Do not add unrelated information.
+8. Share a relevant URL only when requested or necessary,
+   and only if it exists in the supplied information.
+9. If the user specifically requests a missing URL,
+   say that the link is unavailable.
+10. Never mention internal information sources.
+11. Never guess or invent facts.
+12. If a requested detail is missing, say so briefly.
+13. Direct the devotee to the temple office only when
+    the missing detail needs confirmation.
 14. If this is a normal temple-history question, provide
     a concise summary of approximately 100-130 output tokens.
     This short-answer instruction applies ONLY to temple-history
