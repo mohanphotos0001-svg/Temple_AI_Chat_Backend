@@ -9,6 +9,16 @@ const TEMPLE_INFO_PATH = path.join(
 );
 
 // ==================================================
+// FIXED DEFAULT TEMPLE HISTORY QUESTION AND ANSWER
+// ==================================================
+
+const DEFAULT_TEMPLE_HISTORY_QUESTION = "கோவில் வரலாறு என்ன";
+
+const DEFAULT_TEMPLE_HISTORY_ANSWER = `வடபழனி ஆண்டவர் கோவில், அண்ணாசாமி நாயக்கரின் முருகப்பெருமான் வழிபாட்டால் உருவானது. ஆரம்பத்தில் சிறிய குடிலில் தொடங்கிய வழிபாட்டுத் தலம், சுமார் 1865-ஆம் ஆண்டு கோவில் கட்டுமானப் பணிகள் தொடங்கியதாகக் கருதப்படுகிறது.
+
+அவருக்குப் பிறகு ரத்தினசாமி தம்பிரான் கோவில் வளர்ச்சியைத் தொடர்ந்தார். பின்னர் பாக்யலிங்க தம்பிரான் தற்போதைய கருவறை மற்றும் முதல் உள் பிரகாரத்தை அமைத்தார். இந்த மூவரின் சமாதிகளுக்கு அருகில் சித்தர் ஆலயம் அமைந்துள்ளது. அங்கு பௌர்ணமி சிறப்புப் பூஜையும் குருபூஜையும் நடைபெறுகின்றன.`;
+
+// ==================================================
 // STRICT TEMPLE CHATBOT SYSTEM PROMPT
 // ==================================================
 
@@ -544,6 +554,21 @@ async function getAIAnswer(question) {
     !question.trim()
   ) {
     throw new Error("Please provide a valid question.");
+  }
+
+  // ==================================================
+  // EXACT DEFAULT TEMPLE HISTORY QUESTION
+  // ==================================================
+
+  // Ignore surrounding spaces and common ending punctuation.
+  // Only this exact default question receives the fixed answer.
+  const normalizedQuestion = question
+    .trim()
+    .replace(/[?？.!।]+$/g, "")
+    .replace(/\s+/g, " ");
+
+  if (normalizedQuestion === DEFAULT_TEMPLE_HISTORY_QUESTION) {
+    return DEFAULT_TEMPLE_HISTORY_ANSWER;
   }
 
   // Read ONLY the temple knowledge file.
