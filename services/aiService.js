@@ -266,7 +266,6 @@ When asked about pooja, abishegam or seva:
 
 9. Never claim that a booking is completed.
 
-
 ==================================================
 8. TEMPLE TIMINGS
 ==================================================
@@ -300,7 +299,6 @@ TEMPLE TIMING PRIORITY RULE:
 
 9. Never report conflicting timings when
    Section 2 provides the correct timings.
-
 
 ==================================================
 9. MARRIAGE AND BOOKING ENQUIRIES
@@ -361,6 +359,36 @@ If no marriage booking URL exists, do not invent one.
 
 Answer temple history questions only using
 historical facts explicitly present in temple-info.txt.
+
+TEMPLE HISTORY ANSWER LENGTH RULE:
+
+1. Apply this short-answer rule ONLY to temple history
+   and temple origin questions.
+
+2. For a normal question such as:
+   - கோவில் வரலாறு என்ன?
+   - வடபழனி கோவில் எப்படி உருவானது?
+   - Kovil history enna?
+   - Who built this temple?
+
+   Provide a concise summary of approximately
+   100-130 output tokens.
+
+3. Include the most important available names,
+   historical events and years.
+
+4. Do not repeat information or add unrelated details.
+
+5. Do not remove an important fact needed to answer
+   the devotee's specific history question.
+
+6. If the devotee explicitly asks for detailed,
+   complete or full history, provide all relevant
+   historical details available instead of summarizing.
+
+7. This rule MUST NOT shorten answers about timings,
+   pooja, abishegam, seva, marriage booking,
+   annadhanam, donations or other temple services.
 
 Never invent historical dates, names or stories.
 
@@ -487,6 +515,25 @@ function removeUnapprovedUrls(answer, allowedUrls) {
 }
 
 // ==================================================
+// TEMPLE HISTORY QUESTION DETECTION
+// ==================================================
+
+// Detect common Tamil, Tanglish and English history questions.
+// Detailed-history requests are excluded from the short-answer limit.
+function isTempleHistoryQuestion(question) {
+  const text = question.toLowerCase();
+
+  const asksForDetailedHistory =
+    /\b(detailed|detail|full|complete|in[- ]depth|elaborate)\b|விரிவாக|விரிவான|முழு வரலாறு|முழுமையான|விவரமாக/i.test(text);
+
+  if (asksForDetailedHistory) {
+    return false;
+  }
+
+  return /\b(history|historical|origin|founded|founder|who built|who started|kovil varalaru|koil varalaru|temple varalaru)\b|வரலாறு|தோற்றம்|உருவானது|யார் கட்டின|யார் உருவாக்கின|கோவில் எப்படி தொடங்கியது/i.test(text);
+}
+
+// ==================================================
 // MAIN AI ANSWER FUNCTION
 // ==================================================
 
@@ -511,6 +558,11 @@ async function getAIAnswer(question) {
 
   // Extract URLs that are allowed to be shared.
   const allowedUrls = extractAllowedUrls(templeInfo);
+
+  // Apply a shorter output limit only to ordinary temple-history questions.
+  // Other temple questions retain the existing 1500-token limit.
+  const isHistoryQuestion = isTempleHistoryQuestion(question);
+  const maxOutputTokens = isHistoryQuestion ? 220 : 1500;
 
   // No web search tools or external browsing tools
   // are provided in this API request.
@@ -560,11 +612,17 @@ FINAL ANSWER REQUIREMENTS:
 11. Never mention internal information sources.
 12. Never guess or invent facts.
 13. Do not add unrelated information.
+14. If this is a normal temple-history question, provide
+    a concise summary of approximately 100-130 output tokens.
+    This short-answer instruction applies ONLY to temple-history
+    questions, not to any other temple topic.
+15. If the devotee explicitly requests detailed or full history,
+    provide all relevant historical details available.
 
 Now answer the devotee.
 `,
 
-    max_output_tokens: 1500,
+    max_output_tokens: maxOutputTokens,
 
     store: false,
   });
